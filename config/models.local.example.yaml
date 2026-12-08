@@ -3,6 +3,10 @@ base_url: http://127.0.0.1:8080/v1
 chat_model: google/gemma-4-12b-qat
 embedding_model: bge-m3
 
+# Если сервер не принимает параметр reasoning_effort:
+# default_stage:
+#   reasoning_effort: null
+
 # Для отдельного процесса эмбеддингов:
 # embedding_base_url: http://127.0.0.1:8081/v1
 
