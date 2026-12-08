@@ -1,0 +1,81 @@
+[project]
+name = "newsagg"
+version = "0.1.0"
+description = "Локальный агрегатор новостей из Telegram с обработкой локальной LLM"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "nicegui>=2.0",
+    "telethon>=1.36",
+    "python-socks[asyncio]>=2.4",  # прокси для Telethon, если Telegram недоступен напрямую
+    "cryptg>=0.5",  # быстрое шифрование для Telethon (без него загрузка заметно медленнее)
+    "sqlalchemy>=2.0.30",
+    "alembic>=1.13",
+    "sqlite-vec>=0.1.6",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "pyyaml>=6.0",
+    "openai>=1.40",
+    "langgraph>=0.2",
+    "httpx>=0.27",
+    "numpy>=1.26",  # группировка постов по сходству перед сопоставлением
+    "loguru>=0.7",
+    "tzdata>=2024.1",
+]
+
+[project.optional-dependencies]
+# Отдельное окно приложения вместо вкладки браузера (ADR-0001)
+native = ["pywebview>=5.0"]
+
+[project.scripts]
+newsagg = "newsagg.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "types-PyYAML",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/newsagg"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+src = ["src", "tests"]
+extend-exclude = ["src/newsagg/storage/migrations/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# Кириллица в строках и комментариях — норма для проекта
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Тексты зеркальных пар записаны целиком, одной строкой — так их проще сравнивать глазами
+"scripts/eval_politics_symmetry.py" = ["E501"]
+# CSS записан по одному правилу в строке
+"src/newsagg/ui/theme.py" = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+mypy_path = "src"
+disallow_untyped_defs = true
+warn_unused_ignores = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["telethon.*", "sqlite_vec", "webview", "nicegui.*", "langgraph.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# Приёмочные сценарии запускаются отдельно: `uv run pytest tests/acceptance`
+norecursedirs = [".*", "acceptance"]
+asyncio_mode = "auto"

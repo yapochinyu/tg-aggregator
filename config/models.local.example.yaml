@@ -1,0 +1,12 @@
+# Скопируйте в models.local.yaml, если хотите изменить адрес или имена моделей.
+base_url: http://127.0.0.1:8080/v1
+chat_model: google/gemma-4-12b-qat
+embedding_model: bge-m3
+
+# Для отдельного процесса эмбеддингов:
+# embedding_base_url: http://127.0.0.1:8081/v1
+
+# Для автозапуска общего локального llama-server по кнопке «Обработать»:
+# launch:
+#   executable: C:/llama.cpp/llama-server.exe
+#   models_preset: config/llama-models.local.ini

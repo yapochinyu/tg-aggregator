@@ -1,0 +1,43 @@
+# Secrets & Telegram session (session file = full access to the account!)
+.env
+.env.*
+!.env.example
+/config/models.local.yaml
+/config/llama-models.local.ini
+*.session
+*.session-*
+*.db
+*.db-*
+*.sqlite*
+*.gguf
+
+# Runtime data (personal content, never commit)
+data/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+*.lnk
+
+# IDE / OS
+.vscode/
+.idea/
+.ipynb_checkpoints/
+Thumbs.db
+
+# Рабочие копии агентов (devflow)
+.claude/worktrees/
+
+# Temporary files and devflow worktrees
+/tmp/
+/.claude/settings.local.json
+/.claude/launch.json
+/.codex/

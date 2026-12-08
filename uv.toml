@@ -1,0 +1,2 @@
+# RATIONALE: copying also works when the cache and project are on different drives.
+link-mode = "copy"
